@@ -13,3 +13,9 @@
 ## 2026-12-21 (Google Ads: guest types coverage, Shoaib ne manzoor kiya)
 - Non-brand: location 4 shehar -> Pakistan + UAE + Saudi + UK (presence or interest). Naya group 'near-cantt-station-airport' (5 keywords + RSA). 5 planning ads mein 'Book Before You Travel'. Maps ad mein 'Room Ready Tonight'.
 - **Note:** "hotel room tonight" / "hotel for tonight" keywords Google ne Clickbait policy par reject kiye; add nahi hue.
+
+## 2026-12-21 (Google Ads: campaign-level conversion goals, API se)
+- ABS fix (partialFailure hataya, Portfolio PR #1) Hostinger par deploy hua, phir goals API se lagaye.
+- Maps campaign 24663235369: Get directions ON, Calls ON; Purchase, Page view, App download, Lead form, Website contact off. Non-brand 24246154507: Page view aur App download off.
+- **Note:** "Contact (Google hosted)" goal Google ne Search campaign mein biddable nahi hone diya, is liye Maps campaign directions + calls par bid karti hai.
+- **Client ke liye matlab:** Maps campaign ab sirf Maps directions aur calls ke liye optimise hoti hai, Search campaign website booking, WhatsApp aur calls ke liye.
