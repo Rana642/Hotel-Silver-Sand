@@ -9,3 +9,7 @@
 ## 2026-12-21 (Google Ads: ad lines + 2-campaign pattern)
 - **Ads (Shoaib ne manzoor kiya):** 7 RSAs update: "From PKR 4,536/Night" hataya, "Save 10%" -> "Save 25%", review counts -> "Rated 3.8 on Google", "Best Rate Guaranteed" -> "Best Direct Rate".
 - **Pattern (Shoaib ne manzoor kiya):** Brand aur PMax Maps & Search PAUSE. Nayi "HSS | Search | Near Me (Maps) | Dec-26" (id 24663235369), 700 PKR/din, Multan, 9 keywords, 13 negatives (elegant, shiza waghera), 1 RSA sirf Silver Sand facts se. Non-brand ON (1,700). Kul 2,400 PKR/din.
+
+## 2026-12-21 (Google Ads: guest types coverage, Shoaib ne manzoor kiya)
+- Non-brand: location 4 shehar -> Pakistan + UAE + Saudi + UK (presence or interest). Naya group 'near-cantt-station-airport' (5 keywords + RSA). 5 planning ads mein 'Book Before You Travel'. Maps ad mein 'Room Ready Tonight'.
+- **Note:** "hotel room tonight" / "hotel for tonight" keywords Google ne Clickbait policy par reject kiye; add nahi hue.
