@@ -5,3 +5,7 @@
 - **Live changes (Shoaib ne card par manzoor kiya):** "HSS | Search | Hotel in Multan (Non-brand) | Oct-26" dobara ENABLED (1,700 PKR/din). "Booking Request" ko primary conversion banaya.
 - **Pending:** campaign-level goals (PMax Maps & Search = Directions + Maps calls; Search = leads). ABS tool is resource ko mutate nahi kar pata. PMax ad strength POOR. PMax headlines "Book 7+ Days, Save 25%" aur "Free Cancellation" ko /reservations par live offer se confirm karna hai.
 - **Client ke liye matlab:** sab se sasti leads wali campaign wapas chal rahi hai.
+
+## 2026-12-21 (Google Ads: ad lines + 2-campaign pattern)
+- **Ads (Shoaib ne manzoor kiya):** 7 RSAs update: "From PKR 4,536/Night" hataya, "Save 10%" -> "Save 25%", review counts -> "Rated 3.8 on Google", "Best Rate Guaranteed" -> "Best Direct Rate".
+- **Pattern (Shoaib ne manzoor kiya):** Brand aur PMax Maps & Search PAUSE. Nayi "HSS | Search | Near Me (Maps) | Dec-26" (id 24663235369), 700 PKR/din, Multan, 9 keywords, 13 negatives (elegant, shiza waghera), 1 RSA sirf Silver Sand facts se. Non-brand ON (1,700). Kul 2,400 PKR/din.
