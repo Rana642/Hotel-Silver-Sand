@@ -33,15 +33,17 @@ export type AppliedDeal = {
 /**
  * Active date-based deals — sourced from PROMOTIONS (a promotion acts as a deal
  * when it has a discount % and a check-in date window). One place to manage,
- * so there's no separate Deals section to keep in sync.
+ * so there's no separate Deals section to keep in sync. With `strict`, a failed
+ * read throws instead of counting as "no deals".
  */
-export async function getActiveDeals(): Promise<RateDeal[]> {
+export async function getActiveDeals(strict = false): Promise<RateDeal[]> {
   const supabase = createServiceClient();
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("promotions")
     .select("id, title, discount_percent, start_date, end_date, room_ids, weekdays, lead_time_type, lead_time_days, min_nights, start_time, end_time, refundable, free_cancel_days, priority")
     .eq("is_active", true)
     .gt("discount_percent", 0);
+  if (error && strict) throw new Error(`deals: ${error.message}`);
   return (data ?? []).map((d) => ({
     id: d.id as string,
     name: d.title as string,

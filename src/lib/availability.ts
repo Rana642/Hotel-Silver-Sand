@@ -47,14 +47,15 @@ function covers(b: BookingRow, date: string) {
 
 /**
  * Build the availability grid for the calendar: one row per active room type,
- * one cell per day in [start, start+days).
+ * one cell per day in [start, start+days). With `strict`, a failed read throws
+ * instead of counting as "nothing booked".
  */
-export async function getAvailabilityGrid(start: string, days = 14): Promise<RoomAvailability[]> {
+export async function getAvailabilityGrid(start: string, days = 14, strict = false): Promise<RoomAvailability[]> {
   const supabase = createServiceClient();
   const dates = dateRange(start, days);
   const end = addDays(start, days); // exclusive
 
-  const [{ data: rooms }, { data: overrides }, { data: holds }, { data: bookings }] = await Promise.all([
+  const results = await Promise.all([
     supabase.from("rooms").select("id, name, total_units, sort_order").eq("is_active", true).order("sort_order"),
     supabase.from("inventory_overrides").select("room_id, date, total_units").gte("date", start).lt("date", end),
     supabase.from("manual_holds").select("room_id, date, units").gte("date", start).lt("date", end),
@@ -66,6 +67,9 @@ export async function getAvailabilityGrid(start: string, days = 14): Promise<Roo
       .lt("check_in", end)
       .gt("check_out", start),
   ]);
+  const failed = strict ? results.find((r) => r.error)?.error : null;
+  if (failed) throw new Error(`availability: ${failed.message}`);
+  const [{ data: rooms }, { data: overrides }, { data: holds }, { data: bookings }] = results;
 
   const ovr = new Map<string, number>();
   (overrides ?? []).forEach((o) => ovr.set(o.room_id + "|" + o.date, o.total_units));
@@ -161,9 +165,9 @@ export async function checkNightsAvailable(
  * Bookable units left for a stay, per room id. It's the minimum availability
  * across every night of the stay (a room is only bookable if free on all nights).
  */
-export async function availabilityForStay(checkIn: string, nights: number): Promise<Record<string, number>> {
+export async function availabilityForStay(checkIn: string, nights: number, strict = false): Promise<Record<string, number>> {
   const n = Math.max(1, nights);
-  const grid = await getAvailabilityGrid(checkIn, n);
+  const grid = await getAvailabilityGrid(checkIn, n, strict);
   const out: Record<string, number> = {};
   for (const r of grid) out[r.id] = Math.min(...r.days.map((d) => d.available));
   return out;
