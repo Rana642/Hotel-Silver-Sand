@@ -68,8 +68,8 @@ export async function quoteStay(input: {
     .order("sort_order");
   if (error || !rooms) return { ok: false, error: "Could not load the rooms.", status: 500 };
 
-  const [free, deals] = await Promise.all([availabilityForStay(checkIn, nights), getActiveDeals()]);
-  // The availability helper answers with nothing when the database fails: say so instead of telling a guest we are full.
+  // Strict: a failed read throws (the route answers with an error) rather than give a guest a wrong price or a taken room.
+  const [free, deals] = await Promise.all([availabilityForStay(checkIn, nights, true), getActiveDeals(true)]);
   if (rooms.some((r) => free[r.id] === undefined)) return { ok: false, error: "Could not check the rooms.", status: 500 };
   const now = pktNowTime();
 
