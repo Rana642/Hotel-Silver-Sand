@@ -26,3 +26,8 @@
 - Wajah: city demand data (KB city-demand-2026-12-22, Meta data) + Google 30-din location report (Doha 4 clicks / 3 leads, Vehari clicks, Multan sab se zyada leads). Gujranwala, Sialkot, UK nikale.
 - **Pending:** 2 hafte baad shehar-wise result dekh kar test cities rakhein ya hatayein.
 - **Client ke liye matlab:** budget sirf un shehron par lagega jahan se log Multan ke hotel dhoondte hain.
+
+
+## 2026-12-23 (Google Ads: call button, Shoaib ne manzoor kiya)
+- 0300 8720939 ka call button (KB NAP/GBP number) Non-brand aur Maps campaign dono par laga diya.
+- **Client ke liye matlab:** guest ab ad se seedha hotel ko call kar sakta hai.
